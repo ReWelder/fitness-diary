@@ -10,7 +10,11 @@
 .exercise-video-url{overflow-wrap:anywhere;word-break:break-word;margin:8px 0;color:#61756b;font-size:13px}.exercise-video-link{display:block;text-align:center;text-decoration:none;border:1px solid #146b50;border-radius:9px;padding:12px;background:#146b50;color:white;font-weight:600;min-height:44px}.exercise-video-link:focus-visible{outline:2px solid #10251f;outline-offset:2px}.exercise-video-link:active{background:#10251f}
 .exercise-video-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}.exercise-video-controls button,.exercise-video-controls a{flex:1 1 140px;min-height:44px;margin:0;font-size:14px;text-align:center}.exercise-video-controls a{display:flex;align-items:center;justify-content:center}.exercise-video-controls a.secondary{background:#f5f9f6;color:#146b50;border-color:#c8d6cf}.exercise-video-player{margin:12px 0 8px;overflow:hidden;border-radius:10px;background:#10251f}.exercise-video-player iframe,.exercise-video-player video{display:block;width:100%;border:0;aspect-ratio:16/9;min-height:200px;max-height:70vh;background:#10251f;object-fit:contain}.exercise-video-player iframe.vertical{aspect-ratio:9/16;max-height:68vh}.exercise-video-play-status{font-size:13px;color:#61756b;line-height:1.4;margin:8px 0}.exercise-video-play-status.danger{color:#a32929}
 .video-search-panel{padding:12px;background:#f5f9f6;border:1px solid #dce5df;border-radius:10px;margin:10px 0}.video-search-panel label:first-child{margin-top:0}.video-search-panel .exercise-video-link{margin-top:10px}.video-search-panel .exercise-video-link[aria-disabled="true"]{opacity:.55;cursor:default}.video-search-status,.video-paste-status{font-size:13px;line-height:1.4;margin:7px 0 0;color:#61756b}.video-search-status.danger,.video-paste-status.danger{color:#a32929}.video-paste-status:empty{display:none}.video-edit-actions{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.video-edit-actions button{flex:1 1 130px;min-height:44px;margin:0;font-size:14px;font-weight:600}.video-url-actions button{min-height:44px;font-size:14px;margin:6px 0 0}.video-search-toggle{min-height:44px}
-</style><link rel="manifest" href="manifest.json"></head><body><header><small>ПЕРСОНАЛЬНЫЙ ЖУРНАЛ</small><h1>Дневник тренировок</h1><small>Сила · объём · восстановление · 6.0</small></header><main><nav id="nav"></nav><section id="train"><h2>Тренировка</h2><div id="trainPlan" class="train-plan" hidden><span class="tag">Тренировка по плану</span><h3 id="trainPlanTitle"></h3><p id="trainPlanProgress" class="muted"></p><p id="trainPlanTarget"></p><div class="row"><button id="trainPlanBack" type="button">К плану</button><button id="trainPlanExit" type="button">Обычная тренировка</button></div></div><label>Дата</label><input id="date" type="date"><label>Название тренировки</label><input id="days" list="trainingNames" placeholder="Например: Спина и бицепс"><datalist id="trainingNames"><option>Спина</option><option>Грудь</option><option>Ноги</option></datalist><label>Группа мышц</label><select id="mus"></select><label class="favorite-filter"><input id="trainFavorites" type="checkbox">Только избранные</label><button class="text-button" id="manageFavorites" type="button">Управление избранным</button><label for="ex">Упражнение</label><div class="exercise-select"><select id="ex"></select><button type="button" class="star-button" id="trainStar" aria-pressed="false" aria-label="Добавить упражнение в избранное" title="В избранное">☆</button></div><p id="favoritesMessage" class="favorite-notice" role="status" hidden></p><button type="button" class="exercise-view-action wide" id="viewTrainExercise">Просмотреть упражнение</button><p class="muted" id="hint"></p><div class="card" id="previous"></div><button class="weight-help-link wide" type="button" id="weightHelpTrain">? Как записывать вес</button><div class="sets muted"><span>№</span><span>Вес, кг</span><span>Повт.</span><span>RIR</span><span>RPE</span></div><div id="sets"></div><button class="wide" id="add">+ Добавить подход</button><label>Заметки</label><input id="note" placeholder="Необязательно"><p id="total"></p><button class="primary wide" id="save">Сохранить упражнение</button><p id="msg" role="status"></p><p id="draftStatus" class="muted"></p><p id="storageStatus" class="muted" role="status"></p><div class="row"><button id="timer">Таймер отдыха</button><strong id="clock">00:00</strong><button id="stop">Стоп</button></div></section><section id="plans" hidden><h2>Планы тренировок</h2><button type="button" class="primary wide" id="planNew">+ Новый план тренировки</button><p class="muted" id="planStatus" role="status"></p><div id="planEditor" class="plan-editor card" hidden><h3 id="planEditorTitle">Новый план</h3><label for="planDate">Дата тренировки</label><input type="date" id="planDate"><label for="planName">Название тренировки</label><input id="planName" maxlength="120" placeholder="Например: Спина и бицепс"><p id="planLockNotice" class="muted" hidden>Дата и название зафиксированы, так как тренировка уже начата.</p><div class="plan-picker"><label for="planGroup">Группа мышц</label><select id="planGroup"></select><label class="favorite-filter"><input type="checkbox" id="planFavorites">Только избранные</label><label for="planExercise">Упражнение</label><select id="planExercise"></select><button type="button" class="exercise-view-action wide" id="viewPlanExercise">Просмотреть упражнение</button><p id="planPickerEmpty" class="muted" hidden>Нет подходящих упражнений. Измените группу или отключите фильтр.</p><button type="button" id="planAddExercise" class="wide">+ Добавить в план</button></div><div class="plan-editor-heading"><h3>Упражнения по порядку</h3><span class="muted" id="planDraftCount"></span></div><button class="weight-help-link wide" type="button" id="weightHelpPlan">? Как записывать плановый вес</button><div id="planDraftItems"></div><p id="planEditorStatus" class="muted" role="status"></p><button id="planSave" type="button" class="primary wide">Сохранить план</button><button id="planCancel" type="button" class="wide">Отмена</button></div><label class="favorite-filter"><input type="checkbox" id="planArchiveFilter">Показывать архивные планы</label><div id="planList"></div></section><section id="history" hidden><h2>История</h2><div id="draftList"></div><div id="records"></div></section><section id="progress" hidden><h2>Прогрессия</h2><select id="pex"></select><canvas id="chart" width="650" height="220"></canvas><div id="stats"></div><h2>Нагрузка по основным группам</h2><label>Начало недели</label><input type="date" id="week"><div id="load"></div></section><section id="recovery" hidden><h2>Восстановление</h2><label>Дата</label><input type="date" id="rd"><label>Масса тела, кг</label><input type="number" step="0.1" id="mass"><label>Сон, часов</label><input type="number" step="0.1" id="sleep"><label>Усталость (1–5)</label><select id="fatigue"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select><button class="primary wide" id="rsave">Сохранить</button><div id="rlist"></div></section><section id="data" hidden><h2>Справочник упражнений и данные</h2><button class="wide" id="csv">Экспорт CSV для Excel</button><button class="wide" id="backup">Резервная копия JSON</button><label>Восстановить из копии (заменяет текущие данные)</label><input type="file" id="restore" accept=".json"><button class="weight-help-link wide" id="weightHelpData" type="button">? Как записывать вес</button><button id="cnew" class="primary wide">+ Новое упражнение</button><button type="button" id="catalogArchiveOpen" class="wide">Архив упражнений</button><form id="cf" hidden><label>Название</label><input id="cn" required><label>Группа мышц</label><select id="cm" required></select><label>Основная мышца / подгруппа</label><select id="primaryMuscle" required></select><label>Участвующие мышцы (выберите из справочника)</label><div id="muscles" style="max-height:240px;overflow:auto;border:1px solid #c8d6cf;border-radius:8px;padding:8px"></div><label>Коэффициент тоннажа</label><input id="cc" type="number" min="0" max="100" step="0.1" required><button type="button" class="text-button" id="weightHelpCatalog">Как выбрать коэффициент</button><label>Подходы</label><input id="cs" type="number" min="1" max="20" required><label>Целевые повторения</label><input id="ct"><label>Целевой RIR</label><input id="cr"><label>Отдых, сек</label><input id="crest" type="number" min="1" max="3600" required><label for="cdescription">Техника выполнения</label><textarea id="cdescription" class="exercise-description" rows="6" maxlength="5000" placeholder="Исходное положение, движение, контроль техники"></textarea><button type="button" id="catalogVideoSearchToggle" class="wide technique-edit-btn video-search-toggle" aria-expanded="false" aria-controls="catalogVideoSearchPanel">Найти видео</button><div id="catalogVideoSearchPanel" class="video-search-panel" hidden></div><label for="cvideoUrl">Ссылка на видео выполнения (необязательно)</label><input id="cvideoUrl" type="url" inputmode="url" maxlength="2048" placeholder="https://…" autocomplete="off" autocapitalize="off" spellcheck="false"><div class="video-url-actions"><button type="button" id="catalogVideoPaste" class="wide">Вставить ссылку из буфера</button><p id="catalogVideoPasteStatus" class="video-paste-status" role="status"></p></div><p class="muted">Вставьте ссылку YouTube, Rutube, VK Видео или на видеофайл. Пустое поле удаляет ссылку. Для VK при необходимости используйте ссылку из кода для встраивания.</p><button class="primary wide">Сохранить упражнение</button><button type="button" id="ccancel" class="wide">Отмена</button></form><label>Поиск</label><input id="cq" type="search" placeholder="Название упражнения"><label>Группа мышц</label><select id="cmfilter"></select><label class="favorite-filter"><input type="checkbox" id="catalogFavorites">Только избранные</label><p class="muted" id="catalogFavoritesCount"></p><div id="groupCards" class="row" style="flex-wrap:wrap"></div><div id="cat"></div></section><section id="exerciseArchive" hidden tabindex="-1" aria-labelledby="exerciseArchiveTitle"><div class="archive-toolbar"><h2 id="exerciseArchiveTitle">Архив упражнений</h2><button type="button" id="catalogArchiveBack">← Справочник</button></div><p class="muted">Архивные упражнения не предлагаются для новых тренировок. Можно восстановить их или окончательно удалить, если нет связанных записей, планов или заполненных черновиков.</p><label for="archiveSearch">Поиск</label><input id="archiveSearch" type="search" placeholder="Название упражнения"><label for="archiveGroup">Группа мышц</label><select id="archiveGroup"></select><div id="archiveCatalog"></div></section><section id="exerciseView" hidden tabindex="-1" aria-labelledby="exerciseViewTitle"><button type="button" id="exerciseViewBack">← Назад</button><h2 class="exercise-view-title" id="exerciseViewTitle"></h2><div id="exerciseViewMeta" class="exercise-view-meta"></div><div class="exercise-view-plan" id="exerciseViewPlan" hidden><strong id="exerciseViewPlanTitle"></strong><p id="exerciseViewPlanTarget"></p><p class="muted" id="exerciseViewPlanNotice" hidden></p><button type="button" class="primary wide" id="exerciseViewStart">Начать упражнение</button></div><div id="exerciseViewContent"></div><button class="wide" type="button" id="exerciseViewBackBottom">← Вернуться</button></section><section id="weightHelp" hidden tabindex="-1" aria-labelledby="weightHelpTitle">
+.workout-rest-panel{position:sticky;top:0;z-index:5;background:#f5faf7;border:1px solid #d0e2d8;border-radius:12px;padding:10px;margin:12px 0;box-shadow:0 2px 6px #10251f0b}.workout-rest-panel .row{gap:6px}.workout-rest-panel .row button{font-size:13px;min-height:44px}.workout-rest-panel #clock{flex:0 0 70px;text-align:center;font-size:25px;font-variant-numeric:tabular-nums;color:#146b50}.workout-rest-panel .favorite-filter{font-size:13px;margin:8px 0 0}.workout-rest-panel .favorite-filter input{width:18px;height:18px}.set-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0 8px}.set-toolbar label{margin:0;font-size:13px;display:flex;align-items:center;gap:6px}.set-toolbar select{width:auto;min-width:65px;padding:8px;font-size:14px}.set-toolbar h3{margin:0;font-size:16px}.workout-set{background:white;border:1px solid #dce5df;border-radius:12px;padding:10px;margin:8px 0}.workout-set.is-done{border-color:#a4d3bd;background:#f0faf5}.workout-set-head{display:flex;align-items:center;gap:7px}.workout-set-number{font-weight:700;font-size:15px;white-space:nowrap;flex:none}.workout-set-type{flex:1;min-width:0;width:auto;font-size:13px;min-height:40px;padding:7px}.workout-set-remove{font-size:13px;min-height:40px;color:#a32929;padding:8px;flex:none}.workout-set-prev{font-size:13px;color:#61756b;margin:8px 0;overflow-wrap:anywhere}.workout-set-fields{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,.8fr) minmax(0,1fr);gap:6px;align-items:end}.workout-set-fields label{display:block;font-size:12px;margin:0 0 4px;white-space:nowrap}.workout-set-fields input,.workout-set-fields select{width:100%;min-width:0;height:44px;padding:7px 3px;font-size:16px;text-align:center}.set-weight-control{display:flex;align-items:stretch;gap:3px;min-width:0}.set-weight-control input{flex:1;text-align:center;min-width:0}.set-weight-control button{flex:0 0 32px;width:32px;min-width:0;min-height:44px;padding:0;font-size:20px;font-weight:600;color:#146b50;background:#f5f9f6}.set-rpe-caption{font-size:10px;color:#61756b;white-space:nowrap}.workout-set-footer{display:flex;align-items:center;gap:9px;justify-content:space-between;margin-top:10px}.workout-set-check{display:flex!important;align-items:center;justify-content:center;gap:8px;flex:1;padding:10px;margin:0!important;border:1px solid #c8d6cf;background:white;border-radius:9px;font-size:14px!important;font-weight:600;color:#146b50;cursor:pointer;min-height:44px}.workout-set-check input{width:20px!important;height:20px!important;min-width:20px;flex:none;margin:0;accent-color:#146b50}.is-done .workout-set-check{background:#146b50;color:white;border-color:#146b50}.set-progress{height:7px;border-radius:8px;background:#e0ebe5;overflow:hidden;margin:8px 0}.set-progress>div{height:100%;background:#146b50;transition:width .15s ease}.set-progress-note{margin:3px 0;font-size:13px;color:#52675e}.workout-copy{margin:8px 0 0;color:#146b50;background:#f5f9f6;min-height:44px}.workout-set-status{margin:7px 0;font-size:13px;color:#52675e}.workout-set-status.danger{color:#a32929}.set-summary{font-weight:600;line-height:1.45;white-space:pre-line}.set-type-cell{font-size:11px;color:#52675e;overflow-wrap:anywhere}.history-set-table th,.history-set-table td{padding:6px 3px;font-size:12px}.set-type-short{white-space:nowrap}
+@media(max-width:360px){.workout-set{padding:8px}.workout-set-fields{grid-template-columns:minmax(0,1.85fr) minmax(0,.8fr) minmax(0,.9fr);gap:4px}.set-weight-control button{flex-basis:28px;width:28px}.workout-set-fields label{font-size:11px}.set-rpe-caption{font-size:9px}.workout-set-remove{padding:6px}.history-set-table td,.history-set-table th{font-size:11px;padding:5px 2px}}
+.analytics-filter-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:end}.analytics-filter-grid label{margin:10px 0 4px}.analytics-filter-grid select,.analytics-filter-grid input{min-width:0;width:100%;font-size:15px;min-height:42px}.analytics-filter-grid .span2{grid-column:1/-1}.analytics-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}.analytics-summary>p{grid-column:1/-1}.analytics-stat{border-radius:10px;border:1px solid #dce5df;padding:10px;background:#f5faf7;min-width:0}.analytics-stat span{display:block;font-size:12px;color:#52675e;line-height:1.3}.analytics-stat strong{display:block;font-size:clamp(15px,4.5vw,23px);line-height:1.3;margin-top:3px;color:#163b2f;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.analytics-chart-card{padding:12px 8px;border:1px solid #dce5df;border-radius:12px;margin:12px 0;background:white;overflow:hidden}.analytics-chart-card h3{font-size:16px;margin:0 4px 5px}.analytics-chart-card canvas{display:block;width:100%;height:260px}.analytics-legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:12px;color:#52675e;margin:3px 4px 0}.analytics-legend span{display:flex;align-items:center;gap:5px}.analytics-legend i{display:inline-block;height:4px;width:16px;border-radius:2px}.analytics-method{font-size:12px;color:#61756b;line-height:1.5;margin:8px 3px 0}.analytics-table-wrap{overflow-x:auto;border:1px solid #dce5df;border-radius:10px;max-width:100%;-webkit-overflow-scrolling:touch}.analytics-table{width:100%;min-width:570px;font-size:12px;white-space:nowrap}.analytics-table th{background:#f5f9f6;color:#52675e;font-weight:600}.analytics-table th,.analytics-table td{padding:9px 7px;vertical-align:top}.analytics-table td small{display:block;max-width:145px;overflow-wrap:anywhere;white-space:normal;color:#61756b;font-size:11px;line-height:1.3;margin-top:3px}.analytics-table td:first-child{white-space:normal;min-width:100px}.analytics-table h3{margin:10px 0}.analytics-plan-table{min-width:680px}.analytics-compare{display:flex;gap:10px}.analytics-compare>span{min-width:45px}.analytics-compare>span:first-child{color:#496eac}.analytics-compare>span:last-child{color:#146b50;font-weight:600}.analytics-complete{color:#146b50!important;font-weight:600}.analytics-week{border-top:1px solid #e4ebe7;padding-top:18px;margin-top:22px}.analytics-week h2{margin:0 0 7px}.analytics-factor-note{grid-column:1/-1;margin:0;color:#61756b;font-size:12px}.analytics-factor-note:empty{display:none}.analytics-status:empty{display:none}.analytics-status{font-size:13px;color:#a32929;margin:10px 0}.analytics-stage{margin-top:8px}.analytics-stage h3{font-size:16px}
+@media(max-width:360px){.analytics-filter-grid{gap:6px}.analytics-stat{padding:8px}.analytics-filter-grid select,.analytics-filter-grid input{font-size:14px;padding:8px}.analytics-chart-card{padding:8px 3px}}
+</style><link rel="manifest" href="manifest.json"></head><body><header><small>ПЕРСОНАЛЬНЫЙ ЖУРНАЛ</small><h1>Дневник тренировок</h1><small>Сила · объём · восстановление · 6.2</small></header><main><nav id="nav"></nav><section id="train"><h2>Тренировка</h2><div id="trainPlan" class="train-plan" hidden><span class="tag">Тренировка по плану</span><h3 id="trainPlanTitle"></h3><p id="trainPlanProgress" class="muted"></p><p id="trainPlanTarget"></p><div class="row"><button id="trainPlanBack" type="button">К плану</button><button id="trainPlanExit" type="button">Обычная тренировка</button></div></div><label>Дата</label><input id="date" type="date"><label>Название тренировки</label><input id="days" list="trainingNames" placeholder="Например: Спина и бицепс"><datalist id="trainingNames"><option>Спина</option><option>Грудь</option><option>Ноги</option></datalist><label>Группа мышц</label><select id="mus"></select><label class="favorite-filter"><input id="trainFavorites" type="checkbox">Только избранные</label><button class="text-button" id="manageFavorites" type="button">Управление избранным</button><label for="ex">Упражнение</label><div class="exercise-select"><select id="ex"></select><button type="button" class="star-button" id="trainStar" aria-pressed="false" aria-label="Добавить упражнение в избранное" title="В избранное">☆</button></div><p id="favoritesMessage" class="favorite-notice" role="status" hidden></p><button type="button" class="exercise-view-action wide" id="viewTrainExercise">Просмотреть упражнение</button><p class="muted" id="hint"></p><div class="card" id="previous"></div><button class="wide workout-copy" type="button" id="copyPrevious" disabled>Копировать прошлые подходы</button><button class="weight-help-link wide" type="button" id="weightHelpTrain">? Как записывать вес</button><div class="workout-rest-panel"><div class="row"><button id="timer" type="button">Таймер отдыха</button><strong id="clock" role="timer">00:00</strong><button id="stop" type="button">Стоп</button></div><label class="favorite-filter"><input id="autoRest" type="checkbox" checked>Автотаймер после подхода</label></div><div class="set-toolbar"><h3>Подходы</h3><label for="weightStep">Шаг, кг <select id="weightStep"><option value="0.5">0,5</option><option value="1">1</option><option value="1.25">1,25</option><option value="2">2</option><option value="2.5" selected>2,5</option><option value="5">5</option><option value="10">10</option></select></label></div><p id="setProgressText" class="set-progress-note" role="status"></p><div class="set-progress" role="progressbar" aria-label="Выполненные подходы" id="setProgress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="setProgressFill" style="width:0%"></div></div><div id="sets"></div><p id="setStatus" class="workout-set-status" role="status"></p><button class="wide" id="add" type="button">+ Добавить подход</button><label>Заметки</label><input id="note" placeholder="Необязательно"><p id="total" class="set-summary"></p><button class="primary wide" id="save">Сохранить упражнение</button><p id="msg" role="status"></p><p id="draftStatus" class="muted"></p><p id="storageStatus" class="muted" role="status"></p></section><section id="plans" hidden><h2>Планы тренировок</h2><button type="button" class="primary wide" id="planNew">+ Новый план тренировки</button><p class="muted" id="planStatus" role="status"></p><div id="planEditor" class="plan-editor card" hidden><h3 id="planEditorTitle">Новый план</h3><label for="planDate">Дата тренировки</label><input type="date" id="planDate"><label for="planName">Название тренировки</label><input id="planName" maxlength="120" placeholder="Например: Спина и бицепс"><p id="planLockNotice" class="muted" hidden>Дата и название зафиксированы, так как тренировка уже начата.</p><div class="plan-picker"><label for="planGroup">Группа мышц</label><select id="planGroup"></select><label class="favorite-filter"><input type="checkbox" id="planFavorites">Только избранные</label><label for="planExercise">Упражнение</label><select id="planExercise"></select><button type="button" class="exercise-view-action wide" id="viewPlanExercise">Просмотреть упражнение</button><p id="planPickerEmpty" class="muted" hidden>Нет подходящих упражнений. Измените группу или отключите фильтр.</p><button type="button" id="planAddExercise" class="wide">+ Добавить в план</button></div><div class="plan-editor-heading"><h3>Упражнения по порядку</h3><span class="muted" id="planDraftCount"></span></div><button class="weight-help-link wide" type="button" id="weightHelpPlan">? Как записывать плановый вес</button><div id="planDraftItems"></div><p id="planEditorStatus" class="muted" role="status"></p><button id="planSave" type="button" class="primary wide">Сохранить план</button><button id="planCancel" type="button" class="wide">Отмена</button></div><label class="favorite-filter"><input type="checkbox" id="planArchiveFilter">Показывать архивные планы</label><div id="planList"></div></section><section id="history" hidden><h2>История</h2><div id="draftList"></div><div id="records"></div></section><section id="progress" hidden><h2>Аналитика</h2><div class="analytics-filter-grid"><div><label for="progressGroup">Группа мышц</label><select id="progressGroup"></select></div><div><label for="progressPeriod">Период</label><select id="progressPeriod"><option value="all">Всё время</option><option value="30">30 дней</option><option value="90">90 дней</option><option value="180">180 дней</option><option value="365">365 дней</option><option value="custom">Произвольный</option></select></div><div class="span2"><label class="favorite-filter"><input type="checkbox" id="progressRecordedOnly">Только упражнения с историей</label><label for="pex">Упражнение</label><select id="pex"></select></div><div><label for="progressFrom">С даты</label><input type="date" id="progressFrom"></div><div><label for="progressTo">По дату</label><input type="date" id="progressTo"></div><div class="span2"><label for="progressMetric">Показатель</label><select id="progressMetric"><option value="maxWeight">Максимальный вес</option><option value="fixedReps">Повторения при выбранном весе</option><option value="e1rm">Расчётный 1ПМ</option><option value="tonnage">Тоннаж</option><option value="avgRir">Средний RIR</option><option value="sets">Количество подходов</option><option value="totalReps">Сумма повторений</option><option value="plan">План / факт</option></select></div><div class="span2"><label for="progressScope">Типы подходов</label><select id="progressScope"><option value="working">Только рабочие</option><option value="workDrop">Рабочие и дроп-сеты</option><option value="all">Все подходы</option><option value="warmup">Только разминочные</option><option value="drop">Только дроп-сеты</option></select></div><div class="span2" id="progressWeightWrap" hidden><label for="progressFixedWeight">Вес для сравнения повторений</label><select id="progressFixedWeight"></select></div><div class="span2" id="progressPlanWrap" hidden><label for="progressPlanMetric">Сравнение плана с фактом</label><select id="progressPlanMetric"><option value="sets">Рабочие подходы</option><option value="weight">Вес</option><option value="reps">Повторения</option><option value="rir">RIR</option></select></div><div class="span2" id="progressFactorWrap" hidden><label for="progressFactor">Коэффициент записи веса</label><select id="progressFactor"></select></div><p id="progressFactorNote" class="analytics-factor-note"></p></div><p id="analyticsStatus" class="analytics-status" role="status"></p><div class="analytics-summary" id="analyticsSummary"></div><div class="analytics-chart-card"><h3 id="analyticsChartTitle">Максимальный вес</h3><canvas id="chart" width="650" height="260" role="img" aria-label="График прогрессии"></canvas><div id="analyticsLegend" class="analytics-legend"></div><p id="analyticsMethod" class="analytics-method"></p></div><div id="stats" class="analytics-stage"></div><div class="analytics-week"><h2>Нагрузка по основным группам</h2><p class="muted">Все сохранённые подходы за неделю, включая разминку и дроп-сеты.</p><label for="week">Начало недели</label><input type="date" id="week"><div id="load"></div></div></section><section id="recovery" hidden><h2>Восстановление</h2><label>Дата</label><input type="date" id="rd"><label>Масса тела, кг</label><input type="number" step="0.1" id="mass"><label>Сон, часов</label><input type="number" step="0.1" id="sleep"><label>Усталость (1–5)</label><select id="fatigue"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select><button class="primary wide" id="rsave">Сохранить</button><div id="rlist"></div></section><section id="data" hidden><h2>Справочник упражнений и данные</h2><button class="wide" id="csv">Экспорт CSV для Excel</button><button class="wide" id="backup">Резервная копия JSON</button><label>Восстановить из копии (заменяет текущие данные)</label><input type="file" id="restore" accept=".json"><button class="weight-help-link wide" id="weightHelpData" type="button">? Как записывать вес</button><button id="cnew" class="primary wide">+ Новое упражнение</button><button type="button" id="catalogArchiveOpen" class="wide">Архив упражнений</button><form id="cf" hidden><label>Название</label><input id="cn" required><label>Группа мышц</label><select id="cm" required></select><label>Основная мышца / подгруппа</label><select id="primaryMuscle" required></select><label>Участвующие мышцы (выберите из справочника)</label><div id="muscles" style="max-height:240px;overflow:auto;border:1px solid #c8d6cf;border-radius:8px;padding:8px"></div><label>Коэффициент тоннажа</label><input id="cc" type="number" min="0" max="100" step="0.1" required><button type="button" class="text-button" id="weightHelpCatalog">Как выбрать коэффициент</button><label>Подходы</label><input id="cs" type="number" min="1" max="20" required><label>Целевые повторения</label><input id="ct"><label>Целевой RIR</label><input id="cr"><label>Отдых, сек</label><input id="crest" type="number" min="1" max="3600" required><label for="cdescription">Техника выполнения</label><textarea id="cdescription" class="exercise-description" rows="6" maxlength="5000" placeholder="Исходное положение, движение, контроль техники"></textarea><button type="button" id="catalogVideoSearchToggle" class="wide technique-edit-btn video-search-toggle" aria-expanded="false" aria-controls="catalogVideoSearchPanel">Найти видео</button><div id="catalogVideoSearchPanel" class="video-search-panel" hidden></div><label for="cvideoUrl">Ссылка на видео выполнения (необязательно)</label><input id="cvideoUrl" type="url" inputmode="url" maxlength="2048" placeholder="https://…" autocomplete="off" autocapitalize="off" spellcheck="false"><div class="video-url-actions"><button type="button" id="catalogVideoPaste" class="wide">Вставить ссылку из буфера</button><p id="catalogVideoPasteStatus" class="video-paste-status" role="status"></p></div><p class="muted">Вставьте ссылку YouTube, Rutube, VK Видео или на видеофайл. Пустое поле удаляет ссылку. Для VK при необходимости используйте ссылку из кода для встраивания.</p><button class="primary wide">Сохранить упражнение</button><button type="button" id="ccancel" class="wide">Отмена</button></form><label>Поиск</label><input id="cq" type="search" placeholder="Название упражнения"><label>Группа мышц</label><select id="cmfilter"></select><label class="favorite-filter"><input type="checkbox" id="catalogFavorites">Только избранные</label><p class="muted" id="catalogFavoritesCount"></p><div id="groupCards" class="row" style="flex-wrap:wrap"></div><div id="cat"></div></section><section id="exerciseArchive" hidden tabindex="-1" aria-labelledby="exerciseArchiveTitle"><div class="archive-toolbar"><h2 id="exerciseArchiveTitle">Архив упражнений</h2><button type="button" id="catalogArchiveBack">← Справочник</button></div><p class="muted">Архивные упражнения не предлагаются для новых тренировок. Можно восстановить их или окончательно удалить, если нет связанных записей, планов или заполненных черновиков.</p><label for="archiveSearch">Поиск</label><input id="archiveSearch" type="search" placeholder="Название упражнения"><label for="archiveGroup">Группа мышц</label><select id="archiveGroup"></select><div id="archiveCatalog"></div></section><section id="exerciseView" hidden tabindex="-1" aria-labelledby="exerciseViewTitle"><button type="button" id="exerciseViewBack">← Назад</button><h2 class="exercise-view-title" id="exerciseViewTitle"></h2><div id="exerciseViewMeta" class="exercise-view-meta"></div><div class="exercise-view-plan" id="exerciseViewPlan" hidden><strong id="exerciseViewPlanTitle"></strong><p id="exerciseViewPlanTarget"></p><p class="muted" id="exerciseViewPlanNotice" hidden></p><button type="button" class="primary wide" id="exerciseViewStart">Начать упражнение</button></div><div id="exerciseViewContent"></div><button class="wide" type="button" id="exerciseViewBackBottom">← Вернуться</button></section><section id="weightHelp" hidden tabindex="-1" aria-labelledby="weightHelpTitle">
 <div class="weight-help-head"><h2 id="weightHelpTitle">Как записывать вес</h2><button type="button" id="weightHelpBack">← Назад</button></div>
 <div id="weightHelpCurrent" class="weight-help-context" hidden></div>
 <div class="weight-help-summary"><strong>Тоннаж подхода = вес × повторения × коэффициент</strong><p>Тоннаж упражнения — сумма тоннажа всех сохранённых подходов. Вес указывается в кг. Коэффициент уже задан в справочнике упражнения: он учитывает число отдельных отягощений и сторон.</p><p>Не умножайте вес или повторения дополнительно, если это уже учтено коэффициентом.</p></div>
@@ -30,7 +34,7 @@ const KEY='fitness-v1';
 let db={records:[],recovery:[],drafts:{},ui:{},settings:{},plans:[],planDraft:null}, storageBlocked=false;
 try {const saved=localStorage.getItem(KEY);if(saved){const parsed=JSON.parse(saved);if(!Array.isArray(parsed.records)||!Array.isArray(parsed.recovery))throw Error('Неверный формат данных');db=parsed}}
 catch(e){storageBlocked=true}
-let day='Спина', sets=[], edit=null, timerId, deadline, activeDraft=null,planRun=null,activePlanId=null,activePlanItemId=null;
+let day='Спина', sets=[], edit=null, timerId, deadline, activeDraft=null,planRun=null,activePlanId=null,activePlanItemId=null,previousExerciseRecord=null;
 const clone=x=>JSON.parse(JSON.stringify(x));
 
 const groups=["Грудь", "Спина", "Ноги", "Ягодичные", "Дельты", "Бицепс", "Трицепс", "Предплечье", "Пресс"];
@@ -489,7 +493,7 @@ function openExerciseView(id,from,trigger=null,planRef=null){
  html+='<div class="exercise-view-section"><h3>Видео выполнения</h3><div id="exerciseViewVideoRead">'+videoReadHtml(c)+'</div><div class="video-edit-actions"><button type="button" class="technique-edit-btn" id="exerciseViewVideoSearchOpen">Найти видео</button><button type="button" class="technique-edit-btn" id="exerciseViewVideoEdit">'+(exerciseVideoUrl(c)?'Изменить ссылку':'Добавить ссылку')+'</button></div><div id="exerciseViewVideoEditor" hidden><div id="exerciseVideoSearchPanel" class="video-search-panel"></div><label for="exerciseViewVideoInput">Ссылка на видео выполнения</label><input type="url" id="exerciseViewVideoInput" inputmode="url" maxlength="2048" placeholder="https://…" autocomplete="off" autocapitalize="off" spellcheck="false"><div class="video-url-actions"><button type="button" id="exerciseVideoPaste" class="wide">Вставить ссылку из буфера</button><p id="exerciseVideoPasteStatus" class="video-paste-status" role="status"></p></div><p class="muted">Для VK при необходимости вставьте адрес из кода для встраивания (video_ext.php). Чтобы удалить ссылку, очистите поле и сохраните.</p><div class="technique-editor-actions"><button type="button" class="primary" id="exerciseViewVideoSave">Сохранить</button><button type="button" id="exerciseViewVideoCancel">Отмена</button></div></div><p id="exerciseViewVideoStatus" class="technique-editor-status" role="status"></p></div>';
  html+='<div class="exercise-view-section"><h3>Последняя сохранённая тренировка</h3>';
  if(last){
-  html+='<p class="muted">'+esc(fmtDate(last.date))+' · '+esc(last.day)+'</p><table><thead><tr><th>№</th><th>Вес, кг</th><th>Повт.</th><th>RIR</th></tr></thead><tbody>'+last.sets.map((s,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(s.w)+'</td><td>'+esc(s.r)+'</td><td>'+esc(s.rir)+'</td></tr>').join('')+'</tbody></table>';
+  html+='<p class="muted">'+esc(fmtDate(last.date))+' · '+esc(last.day)+'</p><table class="history-set-table"><thead><tr><th>№</th><th>Тип</th><th>Вес, кг</th><th>Повт.</th><th>RIR</th></tr></thead><tbody>'+last.sets.map((s,i)=>'<tr><td>'+(i+1)+'</td><td class="set-type-cell">'+setTypeCell(s)+'</td><td>'+esc(s.w)+'</td><td>'+esc(s.r)+'</td><td>'+esc(s.rir)+'</td></tr>').join('')+'</tbody></table>';
   if(last.note)html+='<p><b>Заметка:</b> '+esc(last.note)+'</p>';
  }else html+='<p class="muted">Сохранённых результатов пока нет.</p>';
  html+='</div>';
@@ -529,38 +533,146 @@ function changeFavorite(c){if(!c||c.archived)return;const selected=$('ex').value
 $('trainStar').onclick=()=>changeFavorite(current());
 $('trainFavorites').onchange=()=>{const selected=$('ex').value;saveDraft();const previous=db.settings.favoritesOnly;db.settings.favoritesOnly=$('trainFavorites').checked;if(!persist()){db.settings.favoritesOnly=previous;syncFavoriteControl();return}chooseMus(selected);rememberSelection()};
 $('manageFavorites').onclick=()=>nav('data');
+const setTypes={working:'Рабочий',warmup:'Разминочный',drop:'Дроп-сет'};
+const setTypeShort={working:'Раб.',warmup:'Разм.',drop:'Дроп'};
+const weightSteps=[0.5,1,1.25,2,2.5,5,10];
+function kindOfSet(s){return Object.prototype.hasOwnProperty.call(setTypes,s?.type)?s.type:'working'}
+function setTypeName(s){return setTypes[kindOfSet(s)]}
+function setTypeCell(s){return '<span class="set-type-short" title="'+esc(setTypeName(s))+'">'+esc(setTypeShort[kindOfSet(s)])+'</span>'}
+function blankSet(){return {w:'',r:'',rir:'2',type:'working',done:false}}
+function normalizeInputSet(s,completed=false){const x={w:String(s?.w??''),r:String(s?.r??''),rir:String(s?.rir??'2'),type:kindOfSet(s),done:false};x.done=valid(x)&&(completed||s?.done===true);return x}
+function setHasInput(s){return String(s?.w??'').trim()!==''||String(s?.r??'').trim()!==''}
+function setDone(s){return s?.done===true&&valid(s)}
+function selectedWeightStep(){const n=Number(db.settings.weightStep);return weightSteps.includes(n)?n:2.5}
+function autoRestEnabled(){return db.settings.autoRest!==false}
+function syncTrainingSettings(){$('weightStep').value=String(selectedWeightStep());$('autoRest').checked=autoRestEnabled()}
+function saveTrainingSetting(key,value){
+ const had=Object.prototype.hasOwnProperty.call(db.settings,key),old=db.settings[key];db.settings[key]=value;
+ if(!persist()){if(had)db.settings[key]=old;else delete db.settings[key];syncTrainingSettings();return false}
+ return true
+}
+$('autoRest').onchange=()=>saveTrainingSetting('autoRest',$('autoRest').checked);
+$('weightStep').onchange=()=>{const n=Number($('weightStep').value);if(weightSteps.includes(n))saveTrainingSetting('weightStep',n);else syncTrainingSettings()};
+function workoutSetStatus(message='',bad=false){const e=$('setStatus');e.textContent=message;e.className='workout-set-status'+(bad?' danger':'')}
 function reset(){
- let c=current();$('save').disabled=$('add').disabled=$('timer').disabled=!c;
- if(!c){activeDraft=null;activeExercise='';sets=[];$('note').value='';$('hint').textContent=db.settings.favoritesOnly?'Выберите группу с избранными упражнениями.':'Нет активных упражнений';$('previous').textContent='';renderSets();updateDraftStatus();return}
+ let c=current();syncTrainingSettings();workoutSetStatus();previousExerciseRecord=null;$('save').disabled=$('add').disabled=$('timer').disabled=!c;
+ if(!c){$('copyPrevious').disabled=true;activeDraft=null;activeExercise='';sets=[];$('note').value='';$('hint').textContent=db.settings.favoritesOnly?'Выберите группу с избранными упражнениями.':'Нет активных упражнений';$('previous').textContent='';renderSets();updateDraftStatus();return}
  setActive();let draft=db.drafts[activeDraft],old=edit?db.records.find(r=>r.id===edit):null,pitem=planContext()?.item;
- sets=clone(draft?.sets||old?.sets?.map(s=>({w:String(s.w),r:String(s.r),rir:String(s.rir)}))||Array.from({length:pitem?.sets||c.sets||3},()=>({w:'',r:'',rir:'2'})));
+ sets=draft?.sets?.length?draft.sets.map(s=>normalizeInputSet(s)):old?.sets?.length?old.sets.map(s=>normalizeInputSet(s,true)):Array.from({length:pitem?.sets||c.sets||3},blankSet);
  $('note').value=draft?.note??old?.note??'';
  $('hint').textContent=`Цель: ${old?.target??pitem?.target??c.target??'по плану'} повторений · RIR ${old?.targetRir??pitem?.rir??c.rir??'1–3'} · отдых ${old?.rest??pitem?.rest??c.rest??120} сек · коэффициент ${currentFactor()} · Мышцы: ${c.muscles.join(", ")}`;
  $('save').textContent=edit?'Сохранить изменения упражнения':'Сохранить упражнение';
  let prev=db.records.filter(x=>x.exerciseId===c.id&&x.date<=$('date').value&&x.id!==edit).sort((a,b)=>b.date.localeCompare(a.date)||b.id.localeCompare(a.id))[0];
- $('previous').innerHTML=prev?`<span class="tag">Предыдущая запись · ${esc(prev.date)}</span><br>${prev.sets.map(s=>`${s.w} кг × ${s.r} (RIR ${s.rir})`).join('<br>')}`:'<span class="muted">Предыдущих результатов пока нет</span>';
+ previousExerciseRecord=prev||null;
+ const compatible=!!prev&&Number(prev.factor)===Number(currentFactor());
+ $('copyPrevious').disabled=!compatible;
+ $('previous').innerHTML=prev?`<span class="tag">Предыдущая запись · ${esc(prev.date)}</span><p class="muted" style="margin:5px 0 0">${prev.sets.length} подходов. Результаты указаны под каждым подходом.${compatible?'':' Коэффициент записи веса изменился — автоматическое копирование отключено.'}</p>`:'<span class="muted">Предыдущих результатов пока нет</span>';
  renderSets();updateDraftStatus();
 }
 function abandonEdit(){edit=null;editingExercise=null;planRun=null}
 function switchContext(fn){saveDraft();abandonEdit();fn();rememberSelection()}
 $('days').onchange=()=>{readSets();const name=$('days').value;const oldKey=activeDraft;day=name;if(current()){setActive();if(oldKey&&oldKey!==activeDraft)delete db.drafts[oldKey];saveDraft()}};
 
-function renderSets(){ $('sets').innerHTML=sets.map((s,i)=>`<div class="sets"><span>${i+1}</span><input aria-label="Вес ${i+1}" type="text" inputmode="decimal" value="${esc(s.w)}" data-i="${i}" data-k="w"><input aria-label="Повторы ${i+1}" type="text" inputmode="numeric" value="${esc(s.r)}" data-i="${i}" data-k="r"><select aria-label="RIR ${i+1}" data-i="${i}" data-k="rir">${[0,1,2,3,4,5].map(v=>`<option ${String(v)===String(s.rir)?'selected':''}>${v}</option>`).join('')}</select><span id="rpe${i}">${10-Number(s.rir)}</span></div>`).join('');total()}
+function previousForSet(i){
+ const kind=kindOfSet(sets[i]),ordinal=sets.slice(0,i).filter(x=>kindOfSet(x)===kind).length;
+ return previousExerciseRecord?.sets?.filter(x=>kindOfSet(x)===kind)[ordinal]||null
+}
+function previousSetText(i){
+ const p=previousForSet(i);return p?'Прошлый раз: '+p.w+' кг × '+p.r+' · RIR '+p.rir:'Прошлый раз: —'
+}
+function renderSets(){
+ $('sets').innerHTML=sets.map((s,i)=>`<article id="setrow${i}" class="workout-set${setDone(s)?' is-done':''}"><div class="workout-set-head"><span class="workout-set-number">№ ${i+1}</span><select class="workout-set-type" aria-label="Тип подхода ${i+1}" data-i="${i}" data-k="type">${Object.entries(setTypes).map(([v,label])=>`<option value="${v}" ${v===kindOfSet(s)?'selected':''}>${esc(label)}</option>`).join('')}</select><button type="button" class="workout-set-remove" data-i="${i}" data-action="remove" aria-label="Удалить подход ${i+1}" ${sets.length===1?'disabled':''}>Удалить</button></div><p class="workout-set-prev" id="setprev${i}">${esc(previousSetText(i))}</p><div class="workout-set-fields"><div><label for="setweight${i}">Вес, кг</label><div class="set-weight-control"><button type="button" id="setminus${i}" data-i="${i}" data-action="minus" aria-label="Уменьшить вес подхода ${i+1}">−</button><input id="setweight${i}" aria-label="Вес ${i+1}" type="text" inputmode="decimal" value="${esc(s.w)}" data-i="${i}" data-k="w"><button type="button" id="setplus${i}" data-i="${i}" data-action="plus" aria-label="Увеличить вес подхода ${i+1}">+</button></div></div><div><label for="setreps${i}">Повт.</label><input id="setreps${i}" aria-label="Повторы ${i+1}" type="text" inputmode="numeric" value="${esc(s.r)}" data-i="${i}" data-k="r"></div><div><label for="setrir${i}">RIR <span class="set-rpe-caption">RPE <span id="rpe${i}">${10-Number(s.rir)}</span></span></label><select id="setrir${i}" aria-label="RIR ${i+1}" data-i="${i}" data-k="rir">${[0,1,2,3,4,5].map(v=>`<option value="${v}" ${String(v)===String(s.rir)?'selected':''}>${v}</option>`).join('')}</select></div></div><div class="workout-set-footer"><label class="workout-set-check"><input type="checkbox" id="setdone${i}" aria-label="Подход ${i+1} выполнен" data-i="${i}" data-action="done" ${setDone(s)?'checked':''}><span id="setdoneText${i}">${setDone(s)?'Выполнен':'Отметить выполненным'}</span></label></div></article>`).join('');
+ total()
+}
 function valid(s){return Number.isFinite(number(s.w))&&number(s.w)>=0&&Number.isInteger(number(s.r))&&number(s.r)>0&&[0,1,2,3,4,5].includes(number(s.rir))}
 function ton(s,f){return number(s.w)*number(s.r)*f}
-function total(){let a=sets.filter(valid),f=currentFactor();$('total').textContent=`Подходы: ${a.length} · Тоннаж: ${Number(f)===0?'не рассчитывается':a.reduce((n,s)=>n+ton(s,Number(f)||0),0).toLocaleString('ru-RU')+' кг'}`}
-function readSets(){for(const el of $('sets').querySelectorAll('[data-k]')){const {i,k}=el.dataset;if(sets[i])sets[i][k]=el.value}}
-function onSetChange(e){let {i,k}=e.target.dataset;if(k&&sets[i]){sets[i][k]=e.target.value;$('rpe'+i).textContent=10-Number(sets[i].rir);total();saveDraft()}}
-$('sets').oninput=onSetChange;$('sets').onchange=onSetChange;
+function total(){
+ const a=sets.filter(valid),done=sets.filter(setDone).length,f=currentFactor(),work=a.filter(x=>kindOfSet(x)==='working').length,warm=a.filter(x=>kindOfSet(x)==='warmup').length,drop=a.filter(x=>kindOfSet(x)==='drop').length;
+ const percent=sets.length?Math.round(100*done/sets.length):0;
+ $('setProgressText').textContent='Выполнено: '+done+' из '+sets.length+' подходов';
+ const bar=$('setProgressFill');if(bar.style)bar.style.width=percent+'%';$('setProgress').setAttribute('aria-valuenow',String(percent));
+ $('total').textContent=`Заполнено: ${a.length} · Рабочие: ${work} · Разминка: ${warm} · Дроп: ${drop}\nТоннаж введённых подходов: ${Number(f)===0?'не рассчитывается':a.reduce((n,s)=>n+ton(s,Number(f)||0),0).toLocaleString('ru-RU')+' кг'}`;
+}
+function syncDoneRow(i){
+ const s=sets[i];if(!s)return;
+ if(s.done&&!valid(s))s.done=false;
+ const done=setDone(s);const row=$('setrow'+i),check=$('setdone'+i),label=$('setdoneText'+i);
+ if(row)row.classList.toggle('is-done',done);if(check)check.checked=done;if(label)label.textContent=done?'Выполнен':'Отметить выполненным';
+}
+function readSets(){
+ for(const el of $('sets').querySelectorAll('[data-k]')){
+  const {i,k}=el.dataset;
+  if(sets[i]&&['w','r','rir','type'].includes(k))sets[i][k]=k==='type'?kindOfSet({type:el.value}):el.value
+ }
+ for(let i=0;i<sets.length;i++){if(sets[i].done&&!valid(sets[i]))syncDoneRow(i)}
+}
+function onSetChange(e){
+ const {i,k}=e.target.dataset;if(!sets[i]||!['w','r','rir','type'].includes(k))return;
+ sets[i][k]=k==='type'?kindOfSet({type:e.target.value}):e.target.value;
+ if(k==='rir')$('rpe'+i).textContent=10-Number(sets[i].rir);
+ syncDoneRow(i);
+ if(k==='type')sets.forEach((_,j)=>{const p=$('setprev'+j);if(p)p.textContent=previousSetText(j)});
+ workoutSetStatus();total();saveDraft()
+}
+function toggleSetDone(i,checked){
+ readSets();const s=sets[i];if(!s)return false;
+ if(checked&&!valid(s)){s.done=false;syncDoneRow(i);total();saveDraft();workoutSetStatus('Заполните корректный вес и повторения, прежде чем отмечать подход выполненным.',true);return false}
+ const was=setDone(s);s.done=checked===true;syncDoneRow(i);total();saveDraft();
+ workoutSetStatus(checked?'Подход '+(i+1)+' отмечен выполненным.':'Отметка выполнения снята.');
+ if(checked&&!was&&!edit&&autoRestEnabled())startRestTimer();
+ return true
+}
+function removeSet(i){
+ readSets();if(!Number.isInteger(i)||i<0||i>=sets.length||sets.length<=1)return false;
+ if((setHasInput(sets[i])||sets[i].done)&&!confirm('Удалить подход '+(i+1)+' и его введённые данные?'))return false;
+ sets.splice(i,1);renderSets();saveDraft();workoutSetStatus('Подход удалён.');return true
+}
+function stepSetWeight(i,direction){
+ readSets();const s=sets[i];if(!s||![1,-1].includes(direction))return false;
+ const empty=String(s.w??'').trim()==='',old=empty?0:number(s.w);
+ if(!Number.isFinite(old)||old<0){workoutSetStatus('Исправьте вес, прежде чем изменять его кнопками +/−.',true);return false}
+ const next=Math.max(0,Math.round((old+selectedWeightStep()*direction)*1000)/1000);
+ if(!Number.isFinite(next))return false;
+ if(!empty&&next===old)return true;
+ s.w=String(next).replace('.',',');const field=$('setweight'+i);
+ if(field)field.value=s.w;
+ // Update the input associated with the actual edited row; the other entered values stay intact.
+ // Re-render once on explicit +/- press to keep completion, labels and DOM state consistent.
+ renderSets();saveDraft();workoutSetStatus();$((direction===1?'setplus':'setminus')+i)?.focus?.({preventScroll:true});return true
+}
+function copyPreviousSets(){
+ readSets();const previous=previousExerciseRecord;
+ if(!current()||!previous||!previous.sets?.length||Number(previous.factor)!==Number(currentFactor()))return false;
+ if(sets.some(x=>setHasInput(x)||x.done)&&!confirm('Заменить введённые подходы результатами предыдущей тренировки? Отметки выполнения будут сброшены.'))return false;
+ const targetCount=sets.length;
+ sets=previous.sets.map(x=>({...blankSet(),w:String(x.w),r:String(x.r),type:kindOfSet(x)}));
+ while(sets.length<targetCount)sets.push(blankSet());
+ renderSets();saveDraft();workoutSetStatus('Вес, повторения и типы скопированы. RIR и выполнение укажите по факту.');return true
+}
+$('sets').oninput=e=>{if(e.target.dataset.k)onSetChange(e)};
+$('sets').onchange=e=>{
+ const {i,action}=e.target.dataset;
+ if(action==='done'){const ok=toggleSetDone(Number(i),e.target.checked);if(!ok)e.target.checked=false}
+ else onSetChange(e)
+};
+$('sets').onclick=e=>{
+ const {i,action}=e.target.dataset;
+ if(action==='remove')removeSet(Number(i));
+ else if(action==='plus'||action==='minus')stepSetWeight(Number(i),action==='plus'?1:-1)
+};
 $('note').oninput=()=>saveDraft();
-$('add').onclick=()=>{readSets();sets.push({w:'',r:'',rir:'2'});renderSets();saveDraft()};
+$('add').onclick=()=>{readSets();sets.push(blankSet());renderSets();saveDraft()};
+$('copyPrevious').onclick=copyPreviousSets;
 $('mus').onchange=()=>switchContext(()=>chooseMus());$('ex').onchange=()=>{const selected=$('ex').value;switchContext(()=>chooseMus(selected))};$('date').onchange=()=>{if(edit){setActive();saveDraft()}else switchContext(()=>reset())};
 $('save').onclick=()=>{
- readSets();let c=current(),a=sets.filter(s=>String(s.w).trim()!==''||String(s.r).trim()!=='');
+ readSets();let c=current(),a=sets.filter(setHasInput);
  if(!c||!$('date').value||!a.length||!a.every(valid)){saveDraft();$('msg').textContent='Проверьте вес и повторения во всех начатых подходах. Черновик сохранён, если доступно хранилище.';return}
+ const unmarked=a.filter(s=>!setDone(s)).length;
+ if(unmarked&&!confirm('Есть '+unmarked+' заполн. подход(а), не отмеченных выполненными. Сохранить все заполненные подходы как выполненные? Если нет — вернитесь к вводу.')){saveDraft();$('msg').textContent='История не изменена. Отметьте выполненные подходы или исправьте данные.';return}
  // A training name may have been changed without a blur event.
  let prior=edit?db.records.find(r=>r.id===edit):null, factor=prior?.factor??c.factor, ctx=planContext(), pitem=ctx?.item;
- let record={exerciseId:c.id,id:edit||('record-'+Date.now()+'-'+Math.random().toString(36).slice(2,9)),date:$('date').value,name:prior?.name??c.name,day:$('days').value.trim()||'Тренировка',group:prior?.group??c.group,muscles:[...(prior?.muscles??c.muscles)],muscle:prior?.muscle??c.muscle,primaryMuscle:prior?.primaryMuscle??c.muscle,target:prior?.target??pitem?.target??c.target??null,targetRir:prior?.targetRir??pitem?.rir??c.rir??null,plannedSets:prior?.plannedSets??pitem?.sets??c.sets??null,plannedWeight:prior?.plannedWeight??pitem?.weight??null,planId:prior?.planId??ctx?.plan.id??null,planItemId:prior?.planItemId??pitem?.id??null,rest:prior?.rest??pitem?.rest??c.rest??null,factor,note:$('note').value,sets:a.map(s=>({w:number(s.w),r:number(s.r),rir:number(s.rir),rpe:10-number(s.rir),tonnage:factor===0?null:ton(s,factor)}))};
+ const planSnapshot=(key,fallback)=>prior?.planId&&Object.prototype.hasOwnProperty.call(prior,key)?prior[key]:fallback;
+ let record={exerciseId:c.id,id:edit||('record-'+Date.now()+'-'+Math.random().toString(36).slice(2,9)),date:$('date').value,name:prior?.name??c.name,day:$('days').value.trim()||'Тренировка',group:prior?.group??c.group,muscles:[...(prior?.muscles??c.muscles)],muscle:prior?.muscle??c.muscle,primaryMuscle:prior?.primaryMuscle??c.muscle,target:planSnapshot('target',prior?.target??pitem?.target??c.target??null),targetRir:planSnapshot('targetRir',prior?.targetRir??pitem?.rir??c.rir??null),plannedSets:planSnapshot('plannedSets',prior?.plannedSets??pitem?.sets??c.sets??null),plannedWeight:planSnapshot('plannedWeight',prior?.plannedWeight??pitem?.weight??null),planId:prior?.planId??ctx?.plan.id??null,planItemId:prior?.planItemId??pitem?.id??null,rest:prior?.rest??pitem?.rest??c.rest??null,factor,note:$('note').value,sets:a.map(s=>({w:number(s.w),r:number(s.r),rir:number(s.rir),rpe:10-number(s.rir),tonnage:factor===0?null:ton(s,factor),type:kindOfSet(s)}))};
  const prevRecords=db.records,prevDrafts={...db.drafts},prevUI=db.ui;
  db.records=db.records.filter(x=>x.id!==record.id);db.records.push(record);
  delete db.drafts[activeDraft];delete db.drafts[contextKey()];db.ui={...db.ui,date:record.date,day:record.day,group:c.group,exerciseId:c.id,edit:null,planId:null,planItemId:null};
@@ -573,16 +685,318 @@ window.addEventListener('pagehide',()=>{stopVideoPlayback();readSets();saveDraft
 function historyView(){
  let drafts=Object.entries(db.drafts).filter(([k,d])=>d.sets?.some(s=>s.w!==''||s.r!=='')||d.note);
  $('draftList').innerHTML=drafts.length?'<h3>Черновики</h3>'+drafts.map(([k,d])=>`<div class="card"><span class="tag">${esc(d.date)} · ${esc(d.day)}</span><p><b>${esc(catalog.find(c=>c.id===d.exerciseId)?.name||'Упражнение')}</b></p><button data-draft="${esc(k)}">Продолжить ввод</button> <button data-discard="${esc(k)}">Удалить черновик</button></div>`).join(''):'';
- $('records').innerHTML=db.records.length?db.records.slice().sort((a,b)=>b.date.localeCompare(a.date)||b.id.localeCompare(a.id)).map(x=>`<div class="card"><span class="tag">${esc(x.date)} · ${esc(x.day)}</span><h3>${esc(x.name)}</h3><div class="muted">${esc(x.group)} · ${esc(x.primaryMuscle||x.muscle)}<br>${esc(x.muscles.join('; '))}</div><table><thead><tr><th>№</th><th>кг</th><th>Повт.</th><th>RIR</th><th>RPE</th><th>Тоннаж</th></tr></thead><tbody>${x.sets.map((s,i)=>`<tr><td>${i+1}</td><td>${esc(s.w)}</td><td>${esc(s.r)}</td><td>${esc(s.rir)}</td><td>${10-s.rir}</td><td>${x.factor===0?'—':ton(s,x.factor).toLocaleString('ru-RU')}</td></tr>`).join('')}</tbody></table><p class="muted">План: ${esc(x.plannedSets??'—')} подходов · ${esc(x.target??'—')} повт. · RIR ${esc(x.targetRir??'—')} · Отдых: ${esc(x.rest??'—')} сек${x.plannedWeight!=null?' · Плановый вес: '+esc(x.plannedWeight)+' кг':''}<br>Коэффициент: ${x.factor} · Итого: ${x.factor===0?'не рассчитывается':x.sets.reduce((n,s)=>n+ton(s,x.factor),0).toLocaleString('ru-RU')+' кг'}</p><p class="muted">${esc(x.note)}</p><div class="row"><button data-edit="${esc(x.id)}">Изменить</button><button class="danger" data-del="${esc(x.id)}">Удалить</button></div></div>`).join(''):'История пока пуста.';
+ $('records').innerHTML=db.records.length?db.records.slice().sort((a,b)=>b.date.localeCompare(a.date)||b.id.localeCompare(a.id)).map(x=>`<div class="card"><span class="tag">${esc(x.date)} · ${esc(x.day)}</span><h3>${esc(x.name)}</h3><div class="muted">${esc(x.group)} · ${esc(x.primaryMuscle||x.muscle)}<br>${esc(x.muscles.join('; '))}</div><table class="history-set-table"><thead><tr><th>№</th><th>Тип</th><th>кг</th><th>Повт.</th><th>RIR</th><th>RPE</th><th>Тоннаж</th></tr></thead><tbody>${x.sets.map((s,i)=>`<tr><td>${i+1}</td><td class="set-type-cell">${setTypeCell(s)}</td><td>${esc(s.w)}</td><td>${esc(s.r)}</td><td>${esc(s.rir)}</td><td>${10-s.rir}</td><td>${x.factor===0?'—':ton(s,x.factor).toLocaleString('ru-RU')}</td></tr>`).join('')}</tbody></table><p class="muted">План: ${esc(x.plannedSets??'—')} подходов · ${esc(x.target??'—')} повт. · RIR ${esc(x.targetRir??'—')} · Отдых: ${esc(x.rest??'—')} сек${x.plannedWeight!=null?' · Плановый вес: '+esc(x.plannedWeight)+' кг':''}<br>Коэффициент: ${x.factor} · Итого: ${x.factor===0?'не рассчитывается':x.sets.reduce((n,s)=>n+ton(s,x.factor),0).toLocaleString('ru-RU')+' кг'}</p><p class="muted">${esc(x.note)}</p><div class="row"><button data-edit="${esc(x.id)}">Изменить</button><button class="danger" data-del="${esc(x.id)}">Удалить</button></div></div>`).join(''):'История пока пуста.';
 }
 function openRecord(x){saveDraft();abandonEdit();let c=catalog.find(c=>c.id===x.exerciseId);if(!c)return;editingExercise=c.id;edit=x.id;day=x.day;$('days').value=day;$('date').value=x.date;$('mus').value=c.group;chooseMus(c.id);nav('train')}
 $('records').onclick=e=>{let id=e.target.dataset.edit||e.target.dataset.del;if(!id)return;if(e.target.dataset.del){if(confirm('Удалить запись?')){let before=db.records;db.records=db.records.filter(x=>x.id!==id);if(!persist())db.records=before;historyView()}return}let x=db.records.find(x=>x.id===id);if(x)openRecord(x)};
 $('draftList').onclick=e=>{const key=e.target.dataset.draft||e.target.dataset.discard,d=db.drafts[key];if(!d)return;if(e.target.dataset.discard){if(confirm('Удалить черновик?')){delete db.drafts[key];if(activeDraft===key){activeDraft=null;reset()}persist();historyView()}return}if(!d.edit&&d.planId&&d.planItemId&&getPlan(d.planId)){openPlanItem(d.planId,d.planItemId);return}saveDraft();abandonEdit();let c=catalog.find(c=>c.id===d.exerciseId);if(!c)return;edit=d.edit||null;editingExercise=c.id;day=d.day;$('days').value=day;$('date').value=d.date;$('mus').value=c.group;chooseMus(c.id);nav('train')};
 
-function progress(){let a=db.records.filter(x=>x.exerciseId===$('pex').value).sort((a,b)=>a.date.localeCompare(b.date));let points=a.map(x=>Math.max(...x.sets.map(s=>s.w)));let ctx=$('chart').getContext('2d');ctx.clearRect(0,0,650,220);ctx.font='14px system-ui';ctx.fillStyle='#52675e';if(!points.length){ctx.fillText('Нет данных для графика',20,35)}else{let max=Math.max(1,...points);ctx.strokeStyle='#dce5df';for(let i=0;i<=4;i++){let y=185-i*40;ctx.beginPath();ctx.moveTo(50,y);ctx.lineTo(630,y);ctx.stroke();ctx.fillText((max*i/4).toFixed(1),0,y)}ctx.strokeStyle='#146b50';ctx.lineWidth=3;ctx.beginPath();points.forEach((v,i)=>{let x=55+i*570/Math.max(1,points.length-1),y=185-v/max*160;i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke();points.forEach((v,i)=>{ctx.beginPath();ctx.arc(55+i*570/Math.max(1,points.length-1),185-v/max*160,4,0,7);ctx.fillStyle='#146b50';ctx.fill()});ctx.fillText(a[0].date,50,210);if(a.length>1)ctx.fillText(a.at(-1).date,535,210)}$('stats').innerHTML=a.length?`<p>Максимальный вес: <b>${Math.max(...points)} кг</b></p><table><tr><th>Дата</th><th>Вес макс.</th><th>Повторы</th><th>Тоннаж</th></tr>${a.map((x,i)=>`<tr><td>${esc(x.date)}</td><td>${points[i]}</td><td>${x.sets.reduce((n,s)=>n+s.r,0)}</td><td>${x.sets.reduce((n,s)=>n+ton(s,x.factor),0)}</td></tr>`).join('')}</table>`:'';let start=$('week').value,end=new Date(start+'T00:00:00Z');end.setUTCDate(end.getUTCDate()+7);let until=end.toISOString().slice(0,10),counts={};db.records.filter(x=>x.date>=start&&x.date<until).forEach(x=>counts[x.group]=(counts[x.group]||0)+x.sets.length);$('load').innerHTML=Object.entries(counts).map(([m,n])=>`<p>${esc(m)} · ${n} подходов</p><div class="bar" style="width:${100*n/Math.max(...Object.values(counts))}%"></div>`).join('')||'Нет подходов за неделю.'}
-$('pex').onchange=progress;$('week').onchange=progress;function recovery(){$('rlist').innerHTML=db.recovery.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(x=>`<p>${esc(x.date)} · ${esc(x.mass)} кг · сон ${esc(x.sleep)} ч · усталость ${esc(x.fatigue)}/5</p>`).join('')}$('rsave').onclick=()=>{let date=$('rd').value,mass=+$('mass').value,sleep=+$('sleep').value;if(!date||mass<=0||sleep<=0||sleep>24){alert('Проверьте дату, вес и сон');return}db.recovery=db.recovery.filter(x=>x.date!==date);db.recovery.push({date,mass,sleep,fatigue:+$('fatigue').value});persist();recovery()};
-function download(name,data,type){let u=URL.createObjectURL(new Blob([data],{type})),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}$('backup').onclick=()=>{readSets();saveDraft();download('fitness-backup.json',JSON.stringify(db,null,2),'application/json')};$('csv').onclick=()=>{let rows=[['Дата','Название тренировки','Группа','Мышцы','Упражнение','Подход','Вес','Повторы','RIR','RPE','Коэффициент','Тоннаж','Заметки','Основная мышца','План подходов','Целевые повторения','Целевой RIR','Отдых, сек','Плановый вес, кг']];db.records.forEach(x=>x.sets.forEach((s,i)=>rows.push([x.date,x.day,x.group,x.muscles.join('; '),x.name,i+1,s.w,s.r,s.rir,10-s.rir,x.factor,x.factor===0?'':ton(s,x.factor),x.note,x.primaryMuscle||x.muscle,x.plannedSets??'',x.target??'',x.targetRir??'',x.rest??'',x.plannedWeight??''])));download('training.csv','\ufeff'+rows.map(r=>r.map(v=>'"'+String(typeof v==='number'?String(v).replace('.',','):v).replace(/^[=+@-]/,"'$&").replace(/"/g,'""')+'"').join(';')).join('\r\n'),'text/csv;charset=utf-8')};$('restore').onchange=async e=>{try{let x=JSON.parse(await e.target.files[0].text());if(!Array.isArray(x.records)||!Array.isArray(x.recovery)||!x.records.every(r=>typeof r.name==='string'&&typeof r.id==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(r.date)&&Array.isArray(r.sets)&&r.sets.length&&r.sets.every(valid)&&Number.isFinite(r.factor)))throw Error();if(confirm('Заменить текущую историю?')){if(x.catalog&&!validCatalog(x.catalog)||x.plans!==undefined&&!validPlans(x.plans)||!validPlanDraft(x.planDraft))throw Error();db=x;activeDraft=null;activeExercise='';abandonEdit();migrate();if(persist(false,true)){exerciseOpts($('pex'),catalog);restoreSelection();catalogView();planView();rememberSelection();alert('Копия восстановлена')}}}catch(e){alert('Некорректная резервная копия')}};
-$('timer').onclick=()=>{clearInterval(timerId);deadline=Date.now()+(planContext()?.item.rest||(edit?db.records.find(r=>r.id===edit)?.rest:null)||current()?.rest||120)*1000;function tick(){let s=Math.max(0,Math.ceil((deadline-Date.now())/1000));$('clock').textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;if(!s){clearInterval(timerId);if(navigator.vibrate)navigator.vibrate(300)}}tick();timerId=setInterval(tick,250)};$('stop').onclick=()=>{clearInterval(timerId);$('clock').textContent='00:00'};
+// Read-only analytics. All calculations use committed records, never workout drafts.
+const analyticsMetrics={
+ maxWeight:{name:'Максимальный вес',unit:'кг',kind:'weight'},
+ fixedReps:{name:'Макс. повторений при выбранном весе',unit:'повт.',kind:'count'},
+ e1rm:{name:'Расчётный 1ПМ',unit:'кг',kind:'weight'},
+ tonnage:{name:'Тоннаж',unit:'кг',kind:'weight'},
+ avgRir:{name:'Средний RIR',unit:'',kind:'rir'},
+ sets:{name:'Количество подходов',unit:'подх.',kind:'count'},
+ totalReps:{name:'Сумма повторений',unit:'повт.',kind:'count'},
+ plan:{name:'План / факт',unit:'',kind:'plan'}
+};
+const analyticsScopes={working:'Только рабочие',workDrop:'Рабочие и дроп-сеты',all:'Все подходы',warmup:'Только разминочные',drop:'Только дроп-сеты'};
+const analyticsPlanMetrics={
+ sets:{name:'Рабочие подходы',unit:'подх.',kind:'count'},
+ weight:{name:'Вес (макс. факт.)',unit:'кг',kind:'weight'},
+ reps:{name:'Повторения (среднее факт.)',unit:'повт.',kind:'decimal'},
+ rir:{name:'RIR (среднее факт.)',unit:'',kind:'rir'}
+};
+const analyticsColors={fact:'#146b50',plan:'#496eac',planMax:'#9871b7'};
+const analyticsNum=v=>Number.isFinite(v)?v.toLocaleString('ru-RU',{maximumFractionDigits:3}):'—';
+const analyticsRound=(v,d=1)=>Number.isFinite(v)?Math.round(v*10**d)/10**d:null;
+const analyticsAvg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+const analyticsMax=a=>a.length?a.reduce((x,y)=>Math.max(x,y),-Infinity):null;
+const analyticsMin=a=>a.length?a.reduce((x,y)=>Math.min(x,y),Infinity):null;
+const analyticsFinite=v=>Number.isFinite(number(v))?number(v):null;
+const analyticsDateValid=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&!Number.isNaN(Date.parse(s+'T00:00:00Z'))&&new Date(s+'T00:00:00Z').toISOString().slice(0,10)===s;
+let analyticsExerciseId='',analyticsLastChart=null;
+function analyticsSort(a,b){return a.date.localeCompare(b.date)||String(a.id).localeCompare(String(b.id))}
+function analyticsInPeriod(date,period){return analyticsDateValid(date)&&(!period.from||date>=period.from)&&(!period.to||date<=period.to)}
+function analyticsPeriod(){
+ const from=$('progressFrom').value,to=$('progressTo').value;
+ if((from&&!analyticsDateValid(from))||(to&&!analyticsDateValid(to)))return {error:'Введите корректные даты.'};
+ if(from&&to&&from>to)return {error:'Дата начала должна быть не позже даты окончания.'};
+ return {from,to}
+}
+function analyticsApplyPreset(){
+ const preset=$('progressPeriod').value;
+ if(preset==='all'){$('progressFrom').value='';$('progressTo').value=''}
+ else if(['30','90','180','365'].includes(preset)){
+  const end=today(),start=new Date(end+'T00:00:00Z');start.setUTCDate(start.getUTCDate()-Number(preset)+1);
+  $('progressFrom').value=start.toISOString().slice(0,10);$('progressTo').value=end;
+ }
+}
+function refreshProgressExercises(preferCurrent=true){
+ const sel=$('pex'),old=preferCurrent?sel.value:'',g=$('progressGroup').value,known=new Set(db.records.map(r=>r.exerciseId));
+ const list=catalog.filter(c=>(!g||c.group===g)&&(!$('progressRecordedOnly').checked||known.has(c.id)));
+ exerciseOpts(sel,list);
+ if(old&&list.some(c=>c.id===old))sel.value=old;
+ else{
+  const sorted=list.slice().sort((a,b)=>exerciseNameOrder.compare(a.name,b.name)||String(a.id).localeCompare(String(b.id)));
+  const first=sorted.find(c=>known.has(c.id))||sorted[0];if(first)sel.value=first.id;
+ }
+ sel.disabled=list.length===0;
+}
+function analyticsRecordSets(record,scope){
+ return (Array.isArray(record?.sets)?record.sets:[]).filter(s=>s&&valid(s)&&(
+ scope==='all'||scope==='workDrop'&&['working','drop'].includes(kindOfSet(s))||kindOfSet(s)===scope
+ ))
+}
+// A 1RM from external weight alone is not meaningful for known bodyweight/assisted movements.
+// Epley based on 1–10 actual reps; never estimate by multiplying the recorded weight by tonnage factor.
+function analyticsCanEstimate(record,exercise){
+ if(!(analyticsFinite(record?.factor)>0))return false;
+ const text=[record?.name,exercise?.name,exercise?.equipment,exercise?.weightMode].filter(Boolean).join(' ').toLowerCase();
+ return !/(гравитрон|ассистир|собственн[а-яё\s-]*вес|подтягиван|отжиман|брусь|гиперэкстенз|скручиван|планк|под[ъь][её]м[а-яё\s-]*(?:ног|колен|корпус)|body\s*weight|bodyweight|assisted|pull[-\s]?up|push[-\s]?up|chin[-\s]?up|\bdips?\b|crunch|plank|hyperextension|sit[-\s]?up)/i.test(text)
+}
+function analyticsE1rm(set,record,exercise){
+ const w=number(set.w),r=number(set.r);
+ if(!analyticsCanEstimate(record,exercise)||!Number.isFinite(w)||w<=0||!Number.isInteger(r)||r<1||r>10)return null;
+ return r===1?w:w*(1+r/30)
+}
+function analyticsWeights(records,scope){
+ const counts=new Map();
+ for(const r of records){const distinct=new Set(analyticsRecordSets(r,scope).map(s=>number(s.w)));for(const w of distinct)counts.set(w,(counts.get(w)||0)+1)}
+ return [...counts].sort((a,b)=>b[0]-a[0]).map(([weight,count])=>({weight,count}))
+}
+function analyticsSetSummary(record,scope,weight,exercise){
+ const selected=analyticsRecordSets(record,scope),working=analyticsRecordSets(record,'working');
+ if(!selected.length)return {maxWeight:null,fixedReps:null,e1rm:null,tonnage:null,avgRir:null,sets:0,totalReps:null,workingCount:working.length};
+ const factor=analyticsFinite(record.factor),estimate=selected.filter(s=>kindOfSet(s)==='working').map(s=>analyticsE1rm(s,record,exercise)).filter(Number.isFinite);
+ return {
+  maxWeight:analyticsMax(selected.map(s=>number(s.w))),
+  fixedReps:weight===null?null:analyticsMax(selected.filter(s=>Math.abs(number(s.w)-weight)<1e-9).map(s=>number(s.r))),
+  e1rm:analyticsMax(estimate),
+  tonnage:factor!==null&&factor>0?selected.reduce((n,s)=>n+number(s.w)*number(s.r)*factor,0):null,
+  avgRir:analyticsAvg(selected.map(s=>number(s.rir))),
+  sets:selected.length,totalReps:selected.reduce((n,s)=>n+number(s.r),0),workingCount:working.length
+ }
+}
+function analyticsRange(value){
+ if(value===null||value===undefined)return null;
+ const m=/^\s*(\d+(?:[.,]\d+)?)\s*(?:[-–—]\s*(\d+(?:[.,]\d+)?))?\s*$/.exec(String(value));
+ if(!m)return null;
+ const min=number(m[1]),max=m[2]?number(m[2]):min;
+ return Number.isFinite(min)&&Number.isFinite(max)&&min>=0&&max>=min?{min,max}:null
+}
+function analyticsPlanRow(record,plan,item){
+ const wsets=record?analyticsRecordSets(record,'working'):[];
+ const rsets=wsets.map(s=>number(s.r)),rirs=wsets.map(s=>number(s.rir)),weights=wsets.map(s=>number(s.w));
+ // The saved snapshot is authoritative; older linked rows may lack individual target fields.
+ const snap=(key,fallback)=>record&&Object.prototype.hasOwnProperty.call(record,key)?record[key]:fallback;
+ const setsTarget=analyticsFinite(snap('plannedSets',item?.sets)),weightTarget=analyticsFinite(snap('plannedWeight',item?.weight));
+ const expectedSets=Number.isInteger(setsTarget)&&setsTarget>0?setsTarget:null;
+ const expectedWeight=weightTarget!==null&&weightTarget>=0?weightTarget:null;
+ const target=snap('target',item?.target??null),targetRir=snap('targetRir',item?.rir??null);
+ const repsRange=analyticsRange(target),rirRange=analyticsRange(targetRir);
+ const reps=repsRange&&repsRange.min>=1&&Number.isInteger(repsRange.min)&&Number.isInteger(repsRange.max)?repsRange:null;
+ const rir=rirRange&&rirRange.max<=5?rirRange:null;
+ const countIn=(values,range)=>range?values.filter(x=>x>=range.min&&x<=range.max).length:null;
+ return {
+  id:record?.id||('pending:'+plan.id+':'+item.id),date:record?.date||plan.date,day:record?.day||plan.name,planDate:plan?.date||record?.date,
+  archived:!!plan?.archived,record:record||null,expectedSets,expectedWeight,target,targetRir,reps,rir,
+  actualSets:record?wsets.length:null,actualWeight:analyticsMax(weights),
+  actualWeightMin:analyticsMin(weights),actualReps:analyticsAvg(rsets),actualRepsMin:analyticsMin(rsets),actualRepsMax:analyticsMax(rsets),
+  actualRir:analyticsAvg(rirs),actualRirMin:analyticsMin(rirs),actualRirMax:analyticsMax(rirs),
+  repsMatch:record?countIn(rsets,reps):null,rirMatch:record?countIn(rirs,rir):null,
+  weightMatch:record&&expectedWeight!==null?weights.filter(v=>Math.abs(v-expectedWeight)<1e-9).length:null
+ }
+}
+function analyticsPlanRows(exerciseId,period,factor){
+ const map=new Map(),seen=new Set(),rows=[];
+ for(const record of db.records)if(record.exerciseId===exerciseId&&record.planId&&record.planItemId){
+  const key=JSON.stringify([record.planId,record.planItemId]);if(!map.has(key))map.set(key,[]);map.get(key).push(record)
+ }
+ const add=(record,plan,item)=>{
+  // A completed result outside the selected weight convention is omitted, not shown as an uncompleted plan.
+  if(record&&factor!==null&&analyticsFinite(record.factor)!==factor)return;
+  const date=record?.date||plan?.date;if(!analyticsInPeriod(date,period))return;
+  rows.push(analyticsPlanRow(record,plan,item));
+ };
+ for(const plan of db.plans){
+  for(const item of plan.items){
+   if(item.exerciseId!==exerciseId)continue;
+   const key=JSON.stringify([plan.id,item.id]),results=map.get(key)||[];
+   if(results.length){for(const r of results){seen.add(r.id);add(r,plan,item)}}
+   else if(!plan.archived)add(null,plan,item);
+  }
+ }
+ // Keep historical results if the original plan was removed from a backup.
+ for(const results of map.values())for(const record of results)if(!seen.has(record.id))add(record,null,null);
+ return rows.sort(analyticsSort)
+}
+function analyticsPlanPoint(row,metric){
+ let actual=null,min=null,max=null;
+ if(metric==='sets'){actual=row.actualSets;min=max=row.expectedSets}
+ else if(metric==='weight'){actual=row.actualWeight;min=max=row.expectedWeight}
+ else if(metric==='reps'){actual=row.actualReps;min=row.reps?.min??null;max=row.reps?.max??null}
+ else if(metric==='rir'){actual=row.actualRir;min=row.rir?.min??null;max=row.rir?.max??null}
+ return {date:row.date,day:row.day,fact:actual,plan:min,planMax:max}
+}
+function analyticsWeightFilter(records,exerciseChanged){
+ const select=$('progressFactor'),old=analyticsFinite(select.value);
+ const factors=[...new Set(records.map(r=>analyticsFinite(r.factor)).filter(v=>v!==null&&v>=0))].sort((a,b)=>a-b);
+ select.innerHTML=factors.map(f=>'<option value="'+esc(f)+'">'+esc(analyticsNum(f))+'</option>').join('');
+ const recent=records.slice().reverse().find(r=>factors.includes(analyticsFinite(r.factor))),fallback=recent?analyticsFinite(recent.factor):null;
+ const preferred=!exerciseChanged&&factors.includes(old)?old:fallback;
+ if(preferred!==null)select.value=String(preferred);
+ $('progressFactorWrap').hidden=factors.length<=1;
+ $('progressFactorNote').textContent=factors.length>1?'Обнаружены разные коэффициенты записи веса. Показана одна группа сопоставимых записей.':preferred===0?'Коэффициент 0: тоннаж и расчётный 1ПМ не определяются.':'';
+ return preferred
+}
+function analyticsFixedWeight(records,scope,exerciseChanged){
+ const select=$('progressFixedWeight'),old=analyticsFinite(select.value),weights=analyticsWeights(records,scope);
+ select.innerHTML=weights.map(x=>'<option value="'+esc(x.weight)+'">'+esc(analyticsNum(x.weight))+' кг · '+x.count+' зап.</option>').join('');
+ const most=weights.slice().sort((a,b)=>b.count-a.count||b.weight-a.weight)[0];
+ const preferred=!exerciseChanged&&weights.some(x=>x.weight===old)?old:most?.weight??null;
+ if(preferred!==null)select.value=String(preferred);
+ select.disabled=preferred===null;
+ return preferred
+}
+function analyticsSummary(points,metric,planMode=false){
+ const values=points.map(p=>p.fact).filter(Number.isFinite);
+ if(!values.length){$('analyticsSummary').innerHTML='<p class="muted">Нет фактических данных по этому показателю.</p>';return}
+ const first=values[0],last=values.at(-1),delta=last-first,unit=metric.unit?' '+metric.unit:'';
+ const format=v=>analyticsNum(analyticsRound(v,metric.kind==='count'?0:2))+unit;
+ const deltaLabel=values.length<2?'—':(delta>0?'+':'')+format(delta);
+ const stat=(label,value)=>'<div class="analytics-stat"><span>'+esc(label)+'</span><strong>'+esc(value)+'</strong></div>';
+ $('analyticsSummary').innerHTML=stat('Последнее',format(last))+stat('Максимум',format(analyticsMax(values)))+stat('Изменение за период',deltaLabel)+stat('Записей с данными',values.length+' / '+points.length);
+}
+function analyticsChart(points,series,metric){
+ analyticsLastChart={points,series,metric};drawAnalyticsChart()
+}
+function drawAnalyticsChart(){
+ const canvas=$('chart');if(!canvas||!analyticsLastChart)return;
+ const {points,series,metric}=analyticsLastChart;
+ canvas.setAttribute('aria-label',metric.name+'; '+points.length+' записей. Точные значения в таблице ниже.');
+ const ctx=canvas.getContext?.('2d');if(!ctx)return;
+ const width=Math.max(270,Math.round(canvas.clientWidth||650)),height=260,dpr=Math.min(2,Number(window.devicePixelRatio)||1);
+ canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);ctx.setTransform?.(dpr,0,0,dpr,0,0);
+ ctx.clearRect(0,0,width,height);ctx.font='12px system-ui';ctx.fillStyle='#52675e';
+ const all=points.flatMap(p=>series.map(s=>p[s.key])).filter(Number.isFinite);
+ if(!all.length){ctx.fillText('Нет данных для выбранных условий',12,35);return}
+ const low=analyticsMin(all),high=analyticsMax(all);
+ const diff=high-low||Math.max(1,high*.08),stepBase=diff/4||1;
+ let step=Math.pow(10,Math.floor(Math.log10(stepBase)));
+ step*=stepBase/step>5?10:stepBase/step>2?5:stepBase/step>1?2:1;
+ if(metric.kind==='count')step=Math.max(1,Math.ceil(step));
+ let min=Math.max(0,Math.floor((low-diff*.12)/step)*step),max=Math.ceil((high+diff*.12)/step)*step;
+ if(metric.kind==='rir'){min=0;max=5;step=1}
+ if(!(max>min)){min=Math.max(0,low-1);max=high+1}
+ const plot={l:Math.min(68,width*.20),r:width-15,t:17,b:height-35},x=i=>points.length===1?(plot.l+plot.r)/2:plot.l+(plot.r-plot.l)*i/(points.length-1),y=v=>plot.b-(plot.b-plot.t)*(v-min)/(max-min);
+ const ticks=5;
+ ctx.lineWidth=1;ctx.strokeStyle='#dce5df';ctx.textAlign='right';ctx.textBaseline='middle';
+ for(let j=0;j<=ticks;j++){
+  const v=min+(max-min)*j/ticks,yy=y(v);ctx.beginPath();ctx.moveTo(plot.l,yy);ctx.lineTo(plot.r,yy);ctx.stroke();ctx.fillStyle='#61756b';ctx.fillText(analyticsNum(analyticsRound(v,2)),plot.l-6,yy)
+ }
+ ctx.textAlign='center';ctx.textBaseline='top';
+ const indices=[...new Set([0,Math.round((points.length-1)/3),Math.round(2*(points.length-1)/3),points.length-1])];
+ for(const i of indices){if(!points[i])continue;let text=String(points[i].date).slice(5).split('-').reverse().join('.');let xx=x(i);ctx.textAlign=i===0?'left':i===points.length-1?'right':'center';ctx.fillText(text,xx,plot.b+8)}
+ for(const se of series){
+  ctx.strokeStyle=se.color;ctx.fillStyle=se.color;ctx.lineWidth=se.key==='fact'?2.6:1.8;ctx.setLineDash?.(se.key==='fact'?[]:[5,4]);
+  let open=false;ctx.beginPath();
+  points.forEach((p,i)=>{const v=p[se.key];if(!Number.isFinite(v)){open=false;return}const xx=x(i),yy=y(v);if(open)ctx.lineTo(xx,yy);else{ctx.moveTo(xx,yy);open=true}});
+  ctx.stroke();ctx.setLineDash?.([]);
+  points.forEach((p,i)=>{const v=p[se.key];if(!Number.isFinite(v))return;ctx.beginPath();ctx.arc(x(i),y(v),points.length>70?2:3.3,0,Math.PI*2);ctx.fill()})
+ }
+}
+function analyticsDetailValue(v,decimals=2){return Number.isFinite(v)?esc(analyticsNum(analyticsRound(v,decimals))):'—'}
+function analyticsStatsTable(rows,metric,weight){
+ if(!rows.length){$('stats').innerHTML='<p class="muted">Нет сохранённых записей за выбранный период.</p>';return}
+ const th=metric==='fixedReps'?'<th>Повт. при '+esc(analyticsNum(weight))+' кг</th>':'';
+ $('stats').innerHTML='<h3>Записи за период</h3><div class="analytics-table-wrap" tabindex="0" aria-label="Таблица результатов"><table class="analytics-table"><thead><tr><th>Дата / тренировка</th><th>Вес макс., кг</th>'+th+'<th>Подх.</th><th>Повт.</th><th>Тоннаж, кг</th><th>RIR ср.</th><th>1ПМ, кг</th></tr></thead><tbody>'+rows.slice().reverse().map(({record:r,summary:m})=>'<tr><td>'+esc(fmtDate(r.date))+'<small>'+esc(r.day)+'</small></td><td>'+analyticsDetailValue(m.maxWeight,3)+'</td>'+(metric==='fixedReps'?'<td>'+analyticsDetailValue(m.fixedReps,0)+'</td>':'')+'<td>'+m.sets+'</td><td>'+analyticsDetailValue(m.totalReps,0)+'</td><td>'+analyticsDetailValue(m.tonnage,3)+'</td><td>'+analyticsDetailValue(m.avgRir,2)+'</td><td>'+analyticsDetailValue(m.e1rm,1)+'</td></tr>').join('')+'</tbody></table></div>';
+}
+function analyticsPlanRangeText(min,max){if(min===null||max===null)return '—';return min===max?analyticsNum(min):analyticsNum(min)+'–'+analyticsNum(max)}
+function analyticsPlanTable(rows){
+ if(!rows.length){$('stats').innerHTML='<p class="muted">Нет планов для этого упражнения за выбранный период. Обычные записи без привязки к плану не считаются плановыми.</p>';return}
+ const planned=rows.length,completed=rows.filter(r=>r.record).length;
+ const comp=(target,fact,match=null,count=null)=>'<span class="analytics-compare"><span><small>План</small>'+esc(target)+'</span><span><small>Факт</small>'+esc(fact)+'</span></span>'+(match!==null?'<small>В цели: '+match+'/'+count+'</small>':'');
+ const fmt=v=>analyticsNum(v),asRange=(lo,hi)=>analyticsPlanRangeText(lo,hi);
+ $('stats').innerHTML='<h3>План и факт</h3><p class="muted">Сохранено результатов: '+completed+' из '+planned+'. Отсутствие результата не приравнивается к нулю. Разминочные и дроп-сеты исключены из факта.</p><div class="analytics-table-wrap" tabindex="0" aria-label="Сравнение плана с фактом"><table class="analytics-table analytics-plan-table"><thead><tr><th>Дата / план</th><th>Раб. подходы</th><th>Вес, кг</th><th>Повторения</th><th>RIR</th></tr></thead><tbody>'+rows.slice().reverse().map(r=>'<tr><td>'+esc(fmtDate(r.date))+'<small>'+esc(r.day)+(r.archived?' · Архив':'')+'</small><small class="'+(r.record?'analytics-complete':'muted')+'">'+(r.record?'Сохранено':'Нет результата')+'</small></td><td>'+comp(fmt(r.expectedSets),fmt(r.actualSets))+'</td><td>'+comp(fmt(r.expectedWeight),asRange(r.actualWeightMin,r.actualWeight),r.weightMatch,r.actualSets)+'</td><td>'+comp(r.target??'—',asRange(r.actualRepsMin,r.actualRepsMax),r.repsMatch,r.actualSets)+'</td><td>'+comp(r.targetRir??'—',asRange(r.actualRirMin,r.actualRirMax),r.rirMatch,r.actualSets)+'</td></tr>').join('')+'</tbody></table></div>';
+}
+function analyticsWeekLoad(){
+ const start=$('week').value;if(!analyticsDateValid(start)){$('load').textContent='Выберите начало недели.';return}
+ const end=new Date(start+'T00:00:00Z');end.setUTCDate(end.getUTCDate()+7);const until=end.toISOString().slice(0,10),counts=new Map();
+ db.records.filter(x=>x.date>=start&&x.date<until).forEach(x=>counts.set(x.group,(counts.get(x.group)||0)+x.sets.length));
+ const max=Math.max(1,...counts.values());
+ $('load').innerHTML=[...counts].sort((a,b)=>b[1]-a[1]||String(a[0]).localeCompare(String(b[0]),'ru')).map(([m,n])=>'<p>'+esc(m)+' · '+n+' подходов</p><div class="bar" style="width:'+100*n/max+'%"></div>').join('')||'Нет подходов за неделю.';
+}
+function progress(){
+ const exerciseId=$('pex').value,c=catalog.find(x=>x.id===exerciseId),metric=Object.prototype.hasOwnProperty.call(analyticsMetrics,$('progressMetric').value)?$('progressMetric').value:'maxWeight',planMode=metric==='plan',scope=Object.prototype.hasOwnProperty.call(analyticsScopes,$('progressScope').value)?$('progressScope').value:'working';
+ const changed=analyticsExerciseId!==exerciseId;analyticsExerciseId=exerciseId;
+ $('progressWeightWrap').hidden=metric!=='fixedReps';$('progressPlanWrap').hidden=!planMode;$('progressScope').disabled=planMode||metric==='e1rm';if($('progressScope').disabled)$('progressScope').value='working';
+ const planMetric=Object.prototype.hasOwnProperty.call(analyticsPlanMetrics,$('progressPlanMetric').value)?$('progressPlanMetric').value:'sets';
+ const period=analyticsPeriod();
+ const currentMetric=planMode?analyticsPlanMetrics[planMetric]:analyticsMetrics[metric];
+ $('analyticsChartTitle').textContent=currentMetric.name+(currentMetric.unit?', '+currentMetric.unit:'');
+ if(period.error||!c){
+  $('analyticsStatus').textContent=period.error||'Выберите упражнение.';$('analyticsSummary').innerHTML='';$('stats').innerHTML='';$('analyticsLegend').innerHTML='';$('analyticsMethod').textContent='';$('progressFactorWrap').hidden=true;$('progressFactorNote').textContent='';
+  analyticsChart([],[],currentMetric);analyticsWeekLoad();return
+ }
+ $('analyticsStatus').textContent='';
+ const base=db.records.filter(r=>r.exerciseId===exerciseId&&analyticsInPeriod(r.date,period)).slice().sort(analyticsSort);
+ const factor=analyticsWeightFilter(base,changed);
+ const records=factor===null?base:base.filter(r=>analyticsFinite(r.factor)===factor);
+ const effectiveScope=metric==='e1rm'?'working':scope;
+ const weight=analyticsFixedWeight(records,effectiveScope,changed);
+ const fact={key:'fact',label:'Факт',color:analyticsColors.fact};
+ let points=[],series=[fact],note='';
+ if(planMode){
+  const rows=analyticsPlanRows(exerciseId,period,factor);points=rows.map(x=>analyticsPlanPoint(x,planMetric));
+  const hasRange=points.some(p=>Number.isFinite(p.plan)&&Number.isFinite(p.planMax)&&p.plan!==p.planMax);
+  series=[fact,{key:'plan',label:hasRange?'План — минимум':'План',color:analyticsColors.plan}];
+  if(hasRange)series.push({key:'planMax',label:'План — максимум',color:analyticsColors.planMax});
+  note='Сравниваются только рабочие подходы, связанные с планом. Факт по весу — максимум, по повторениям и RIR — среднее. Для завершённых упражнений используются сохранённые цели.';
+  analyticsPlanTable(rows)
+ }else{
+  const rows=records.map(r=>({record:r,summary:analyticsSetSummary(r,effectiveScope,weight,c)}));
+  points=rows.map(({record:r,summary})=>({date:r.date,day:r.day,fact:summary[metric]}));
+  note='Тип подходов: '+analyticsScopes[effectiveScope]+'.';
+  if(metric==='fixedReps')note+=' Максимум повторений за одну запись при весе '+analyticsNum(weight)+' кг; пропуски означают, что этот вес не использовался.';
+  if(metric==='e1rm')note+=' Формула Эпли по фактическим 1–10 повторениям с положительным весом, без добавления RIR. Результат в единицах записываемого веса, без коэффициента тоннажа. Собственный вес и ассистированные упражнения исключаются. Это оценка, а не измеренный 1ПМ.';
+  if(metric==='tonnage')note+=' Вес × повторения × сохранённый коэффициент; при коэффициенте 0 — нет значения.';
+  if(metric==='avgRir')note+=' Среднее арифметическое RIR подходов, не оценка готовности.';
+  if(metric==='maxWeight'&&factor===0)note+=' В гравитроне больший указанный вес может означать большую помощь, а не рост силы.';
+  analyticsStatsTable(rows,metric,weight)
+ }
+ $('analyticsMethod').textContent=note+' Точки идут в порядке записей, интервалы между ними не пропорциональны календарным дням.';
+ $('analyticsLegend').innerHTML=series.map(se=>'<span><i style="background:'+se.color+'"></i>'+esc(se.label)+'</span>').join('');
+ analyticsSummary(points,currentMetric,planMode);analyticsChart(points,series,currentMetric);analyticsWeekLoad()
+}
+function initAnalytics(){
+ opts($('progressGroup'),['',...groups]);$('progressGroup').innerHTML='<option value="">Все группы</option>'+groups.map(g=>'<option>'+esc(g)+'</option>').join('');
+ $('progressGroup').value='';$('progressMetric').value='maxWeight';$('progressScope').value='working';$('progressPlanMetric').value='sets';$('progressPeriod').value='all';
+ analyticsApplyPreset();refreshProgressExercises(false);
+ $('progressGroup').onchange=$('progressRecordedOnly').onchange=()=>{refreshProgressExercises();progress()};
+ $('pex').onchange=progress;$('progressMetric').onchange=progress;$('progressScope').onchange=progress;$('progressFactor').onchange=progress;$('progressFixedWeight').onchange=progress;$('progressPlanMetric').onchange=progress;
+ $('progressPeriod').onchange=()=>{analyticsApplyPreset();progress()};
+ $('progressFrom').onchange=$('progressTo').onchange=()=>{$('progressPeriod').value='custom';progress()};
+ $('week').onchange=analyticsWeekLoad;
+ window.addEventListener('resize',()=>{if(!$('progress').hidden)drawAnalyticsChart()})
+}
+
+function recovery(){$('rlist').innerHTML=db.recovery.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(x=>`<p>${esc(x.date)} · ${esc(x.mass)} кг · сон ${esc(x.sleep)} ч · усталость ${esc(x.fatigue)}/5</p>`).join('')}$('rsave').onclick=()=>{let date=$('rd').value,mass=+$('mass').value,sleep=+$('sleep').value;if(!date||mass<=0||sleep<=0||sleep>24){alert('Проверьте дату, вес и сон');return}db.recovery=db.recovery.filter(x=>x.date!==date);db.recovery.push({date,mass,sleep,fatigue:+$('fatigue').value});persist();recovery()};
+function download(name,data,type){let u=URL.createObjectURL(new Blob([data],{type})),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}$('backup').onclick=()=>{readSets();saveDraft();download('fitness-backup.json',JSON.stringify(db,null,2),'application/json')};$('csv').onclick=()=>{let rows=[['Дата','Название тренировки','Группа','Мышцы','Упражнение','Подход','Вес','Повторы','RIR','RPE','Коэффициент','Тоннаж','Заметки','Основная мышца','План подходов','Целевые повторения','Целевой RIR','Отдых, сек','Плановый вес, кг','Тип подхода']];db.records.forEach(x=>x.sets.forEach((s,i)=>rows.push([x.date,x.day,x.group,x.muscles.join('; '),x.name,i+1,s.w,s.r,s.rir,10-s.rir,x.factor,x.factor===0?'':ton(s,x.factor),x.note,x.primaryMuscle||x.muscle,x.plannedSets??'',x.target??'',x.targetRir??'',x.rest??'',x.plannedWeight??'',setTypeName(s)])));download('training.csv','\ufeff'+rows.map(r=>r.map(v=>'"'+String(typeof v==='number'?String(v).replace('.',','):v).replace(/^[=+@-]/,"'$&").replace(/"/g,'""')+'"').join(';')).join('\r\n'),'text/csv;charset=utf-8')};$('restore').onchange=async e=>{try{let x=JSON.parse(await e.target.files[0].text());if(!Array.isArray(x.records)||!Array.isArray(x.recovery)||!x.records.every(r=>typeof r.name==='string'&&typeof r.id==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(r.date)&&Array.isArray(r.sets)&&r.sets.length&&r.sets.every(valid)&&Number.isFinite(r.factor)))throw Error();if(confirm('Заменить текущую историю?')){if(x.catalog&&!validCatalog(x.catalog)||x.plans!==undefined&&!validPlans(x.plans)||!validPlanDraft(x.planDraft))throw Error();db=x;activeDraft=null;activeExercise='';abandonEdit();migrate();if(persist(false,true)){refreshProgressExercises();restoreSelection();catalogView();planView();rememberSelection();alert('Копия восстановлена')}}}catch(e){alert('Некорректная резервная копия')}};
+function restSeconds(){const t=Number(planContext()?.item.rest||(edit?db.records.find(r=>r.id===edit)?.rest:null)||current()?.rest||120);return Number.isFinite(t)&&t>0?Math.min(3600,t):120}
+function updateRestClock(){
+ if(!deadline)return;
+ const s=Math.max(0,Math.ceil((deadline-Date.now())/1000));$('clock').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+ if(!s){clearInterval(timerId);timerId=null;deadline=null;try{navigator.vibrate?.(300)}catch{}}
+}
+function startRestTimer(){
+ if(!current())return false;clearInterval(timerId);deadline=Date.now()+restSeconds()*1000;
+ timerId=setInterval(updateRestClock,250);updateRestClock();return true
+}
+function stopRestTimer(){clearInterval(timerId);timerId=null;deadline=null;$('clock').textContent='00:00'}
+$('timer').onclick=startRestTimer;$('stop').onclick=stopRestTimer;
 let catalogEdit=null,catalogEditReturn='data';
 function validCatalog(a){return Array.isArray(a)&&new Set(a.map(c=>c.id)).size===a.length&&a.every(c=>typeof c.id==='string'&&typeof c.name==='string'&&c.name.trim()&&(!c.group||groups.includes(c.group))&&typeof c.muscle==='string'&&Number.isFinite(c.factor)&&c.factor>=0)}
 function catalogOrder(a,b){return exerciseNameOrder.compare(a.name,b.name)||String(a.id).localeCompare(String(b.id))}
@@ -619,7 +1033,7 @@ function archiveView(){
 $('catalogArchiveOpen').onclick=()=>{nav('exerciseArchive');$('exerciseArchive').scrollIntoView({block:'start'})};
 $('catalogArchiveBack').onclick=()=>{nav('data');$('catalogArchiveOpen').scrollIntoView({block:'center'})};
 $('archiveSearch').oninput=archiveView;$('archiveGroup').onchange=archiveView;
-function refreshCatalog(){const selected=$('ex').value;saveDraft();exerciseOpts($('pex'),catalog);chooseMus(selected);rememberSelection();catalogView();archiveView()}
+function refreshCatalog(){const selected=$('ex').value;saveDraft();refreshProgressExercises();chooseMus(selected);rememberSelection();catalogView();archiveView()}
 function setExerciseArchived(c){
  const previous=c.archived;c.archived=!previous;
  if(!persist()){c.archived=previous;return false}
@@ -842,7 +1256,7 @@ $('planList').onclick=e=>{
 
 $('rd').value=today();$('date').value=db.ui.date||today();day=db.ui.day||'Спина';$('days').value=day;
 let monday=new Date(today()+'T00:00:00Z');monday.setUTCDate(monday.getUTCDate()-(monday.getUTCDay()+6)%7);$('week').value=monday.toISOString().slice(0,10);
-exerciseOpts($('pex'),catalog);catalogView();opts($('mus'),groups);
+initAnalytics();catalogView();opts($('mus'),groups);
 function restoreSelection(){
  abandonEdit();$('date').value=db.ui.date||today();day=db.ui.day||'Спина';$('days').value=day;opts($('mus'),groups);
  let startup=catalog.find(c=>c.id===db.ui.exerciseId);
